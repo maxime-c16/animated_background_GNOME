@@ -12,7 +12,6 @@ A native GNOME Shell extension that brings animated wallpapers to your desktop, 
 - **📹 Multi-format Support** - GIF and video files (MP4, AVI, MKV, WebM, MOV)
 - **🖥️ Multi-monitor Support** - Works across all connected displays
 - **🌟 Activities Overview Integration** - Animations visible in Activities panel
-- **🎨 Test Animation Mode** - Built-in colorful test animation
 - **🧹 Smart Cleanup** - Automatic temporary file management
 - **📁 Easy File Selection** - Intuitive file picker interface
 
@@ -76,9 +75,8 @@ sudo pacman -S zenity ffmpeg
 ## 🎯 Usage
 
 1. **Start the extension** - Look for the video icon in your top panel
-2. **Test animation** - Click the icon and select "🎨 Test Animation"
-3. **Add your media** - Click "📁 Select Video/GIF" to choose your file
-4. **Stop animation** - Click "⏹️ Stop Animation" when done
+2. **Add your media** - Click "📁 Select Video/GIF" to choose your file
+3. **Stop animation** - Click "⏹️ Stop Animation" when done
 
 ### Supported File Formats
 

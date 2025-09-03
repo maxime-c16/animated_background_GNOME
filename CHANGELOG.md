@@ -12,7 +12,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 📹 Support for GIF and video files (MP4, AVI, MKV, WebM, MOV)
 - 🖥️ Multi-monitor support with synchronized animations
 - 🌟 Activities overview integration for seamless experience
-- 🎨 Built-in test animation with color cycling
 - 📁 File selection dialog using zenity
 - 🧹 Automatic cleanup of temporary files and resources
 - ⚙️ Panel menu with intuitive controls

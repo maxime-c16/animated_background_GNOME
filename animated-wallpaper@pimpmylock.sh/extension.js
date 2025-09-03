@@ -11,7 +11,6 @@
  * - Activities overview integration
  * - Multi-monitor support
  * - Automatic cleanup of temporary files
- * - Test animation mode
  * 
  * @author Animated Wallpaper Extension Contributors
  * @version 1.0.0
@@ -52,9 +51,6 @@ class AnimatedWallpaperExtension {
         Main.panel.addToStatusArea('animated-wallpaper', this._indicator);
         
         log('Animated Wallpaper extension enabled');
-        
-        // Auto-start with test animation
-        this._createTestAnimation();
     }
 
     disable() {
@@ -78,10 +74,6 @@ class AnimatedWallpaperExtension {
         
         // Add separator for visual clarity
         this._indicator.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
-        
-        let testItem = new PopupMenu.PopupMenuItem('🎨 Test Animation');
-        testItem.connect('activate', () => this._createTestAnimation());
-        this._indicator.menu.addMenuItem(testItem);
         
         let stopItem = new PopupMenu.PopupMenuItem('⏹️ Stop Animation');
         stopItem.connect('activate', () => this._removeAnimatedBackground());
@@ -118,66 +110,6 @@ class AnimatedWallpaperExtension {
             // Fallback: show notification
             Main.notify('Animated Wallpaper', 'Please install zenity for file selection');
         }
-    }
-    
-    _createTestAnimation() {
-        log('Creating test animation...');
-        
-        try {
-            // Clean up any existing animations first
-            this._removeAnimatedBackground();
-            
-            // Get all monitors for multi-monitor support
-            let nMonitors = Main.layoutManager.monitors.length;
-            
-            for (let i = 0; i < nMonitors; i++) {
-                let monitor = Main.layoutManager.monitors[i];
-                
-                // Create test actor for desktop background
-                let testActor = this._createTestActor(monitor);
-                Main.layoutManager._backgroundGroup.add_child(testActor);
-                this._backgroundActors.push(testActor);
-                
-                // Create test actor for Activities panel background
-                let overviewActor = this._createTestActor(monitor);
-                Main.overview._overview._controls._backgroundGroup.add_child(overviewActor);
-                this._backgroundActors.push(overviewActor);
-            }
-            
-            log('Test animation created successfully');
-            Main.notify('Animated Wallpaper', 'Test animation started');
-            
-        } catch (e) {
-            log(`Test animation error: ${e.message}`);
-            Main.notify('Animated Wallpaper', 'Failed to start test animation');
-        }
-    }
-    
-    _createTestActor(monitor) {
-        // Create a colorful animated background actor for testing
-        let actor = new St.Widget({
-            x: monitor.x,
-            y: monitor.y,
-            width: monitor.width,
-            height: monitor.height,
-            style: 'background: linear-gradient(45deg, #ff0000, #00ff00, #0000ff);'
-        });
-        
-        // Set up color cycling animation
-        let colorIndex = 0;
-        let colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
-        
-        actor._animationTimeout = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1000, () => {
-            let currentColor = colors[colorIndex % colors.length];
-            let nextColor = colors[(colorIndex + 1) % colors.length];
-            
-            actor.set_style(`background: linear-gradient(45deg, ${currentColor}, ${nextColor});`);
-            colorIndex++;
-            
-            return GLib.SOURCE_CONTINUE;
-        });
-        
-        return actor;
     }
     
     _setAnimatedBackground(mediaPath) {
