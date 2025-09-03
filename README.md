@@ -1,4 +1,4 @@
-# 🎨 Animated Wallpaper Extension for GNOME Shell
+# Animated Wallpaper Extension for GNOME Shell
 
 A native GNOME Shell extension that brings animated wallpapers to your desktop, supporting both GIFs and videos with seamless integration into the Activities overview.
 
@@ -6,16 +6,16 @@ A native GNOME Shell extension that brings animated wallpapers to your desktop, 
 ![Version](https://img.shields.io/badge/version-1.0.0-green)
 ![License](https://img.shields.io/badge/license-GPL--3.0-orange)
 
-## ✨ Features
+## Features
 
-- **🎬 Native Background Integration** - True background replacement, not overlays
-- **📹 Multi-format Support** - GIF and video files (MP4, AVI, MKV, WebM, MOV)
-- **🖥️ Multi-monitor Support** - Works across all connected displays
-- **🌟 Activities Overview Integration** - Animations visible in Activities panel
-- **🧹 Smart Cleanup** - Automatic temporary file management
-- **📁 Easy File Selection** - Intuitive file picker interface
+- **Native Background Integration** - True background replacement, not overlays
+- **Multi-format Support** - GIF and video files (MP4, AVI, MKV, WebM, MOV)
+- **Multi-monitor Support** - Works across all connected displays
+- **Activities Overview Integration** - Animations visible in Activities panel
+- **Smart Cleanup** - Automatic temporary file management
+- **Easy File Selection** - Intuitive file picker interface
 
-## 🚀 Installation
+## Installation
 
 ### Method 1: Manual Installation (Recommended)
 
@@ -48,7 +48,7 @@ cp -r animated-wallpaper@pimpmylock.sh ~/.local/share/gnome-shell/extensions/
 gnome-extensions enable animated-wallpaper@pimpmylock.sh
 ```
 
-## 📋 Requirements
+## Requirements
 
 - **GNOME Shell** 42+ (tested on 42.9)
 - **zenity** - For file selection dialog
@@ -72,11 +72,11 @@ sudo dnf install zenity ffmpeg
 sudo pacman -S zenity ffmpeg
 ```
 
-## 🎯 Usage
+## Usage
 
 1. **Start the extension** - Look for the video icon in your top panel
-2. **Add your media** - Click "📁 Select Video/GIF" to choose your file
-3. **Stop animation** - Click "⏹️ Stop Animation" when done
+2. **Add your media** - Click "Select Video/GIF" to choose your file
+3. **Stop animation** - Click "Stop Animation" when done
 
 ### Supported File Formats
 
@@ -84,7 +84,7 @@ sudo pacman -S zenity ffmpeg
 - **Animations:** GIF
 - **Images:** PNG, JPG (static background)
 
-## ⚙️ How It Works
+## How It Works
 
 The extension integrates directly with GNOME's native background system:
 
@@ -94,7 +94,7 @@ The extension integrates directly with GNOME's native background system:
 4. **Multi-monitor** - Creates background actors for each connected display
 5. **Resource Management** - Automatically cleans up temporary files and timers
 
-## 🛠️ Development
+## Development
 
 ### Project Structure
 
@@ -102,8 +102,7 @@ The extension integrates directly with GNOME's native background system:
 animated-wallpaper-extension/
 ├── animated-wallpaper@pimpmylock.sh/
 │   ├── extension.js          # Main extension logic
-│   ├── metadata.json         # Extension metadata
-│   └── stylesheet.css        # Optional styling
+│   └── metadata.json         # Extension metadata
 ├── install.sh               # Installation script
 ├── uninstall.sh            # Removal script
 ├── README.md               # This file
@@ -117,25 +116,12 @@ animated-wallpaper-extension/
 git clone https://github.com/yourusername/animated-wallpaper-extension.git
 cd animated-wallpaper-extension
 
-# Install development dependencies (if any)
-# No build process required - JavaScript extension
-
-# Test the extension
+# Install the extension
 ./install.sh
 gnome-extensions enable animated-wallpaper@pimpmylock.sh
 ```
 
-### Extension Architecture
-
-The extension consists of a single `AnimatedWallpaperExtension` class with key methods:
-
-- `enable()` - Sets up panel indicator and menu
-- `disable()` - Cleans up all resources
-- `_setAnimatedBackground()` - Creates animated backgrounds for all monitors
-- `_createMediaActor()` - Handles different media types (GIF/video/image)
-- `_cleanupTempFiles()` - Manages temporary file cleanup
-
-## 🔧 Troubleshooting
+## Troubleshooting
 
 ### Extension Not Appearing
 ```bash
@@ -165,12 +151,7 @@ sudo dnf install ffmpeg  # Fedora
 sudo pacman -S ffmpeg    # Arch Linux
 ```
 
-### Activities Overview Not Working
-- This is normal on some GNOME versions
-- Desktop background will still work
-- Check logs for specific error messages
-
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
@@ -178,33 +159,16 @@ sudo pacman -S ffmpeg    # Arch Linux
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-### Code Style
-
-- Use 4 spaces for indentation
-- Follow JavaScript/GJS conventions
-- Add comments for complex logic
-- Test on multiple GNOME Shell versions
-
-## 📄 License
+## License
 
 This project is licensed under the GPL-3.0 License - see the [LICENSE](LICENSE) file for details.
 
-## 🙏 Acknowledgments
-
-- GNOME Shell developers for the extension API
-- FFmpeg team for video processing capabilities
-- École 42 community for inspiration and testing
-
-## 📞 Support
+## Support
 
 - **Issues:** [GitHub Issues](https://github.com/yourusername/animated-wallpaper-extension/issues)
 - **Discussions:** [GitHub Discussions](https://github.com/yourusername/animated-wallpaper-extension/discussions)
 - **Documentation:** This README and inline code comments
 
-## 🎉 Enjoy Your Animated Desktop!
-
-Transform your GNOME desktop with beautiful animated wallpapers. Perfect for École 42 students and anyone who wants to add some life to their workspace!
-
 ---
 
-*Made with ❤️ for the GNOME community*
+*Made for the GNOME community*

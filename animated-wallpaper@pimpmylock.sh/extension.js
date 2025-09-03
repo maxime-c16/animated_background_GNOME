@@ -67,15 +67,15 @@ class AnimatedWallpaperExtension {
     }
 
     _createMenu() {
-        // Create menu items with clear sections
-        let selectMediaItem = new PopupMenu.PopupMenuItem('📁 Select Video/GIF');
+        // Create menu items
+        let selectMediaItem = new PopupMenu.PopupMenuItem('Select Video/GIF');
         selectMediaItem.connect('activate', () => this._selectMediaFile());
         this._indicator.menu.addMenuItem(selectMediaItem);
         
-        // Add separator for visual clarity
+        // Add separator
         this._indicator.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
         
-        let stopItem = new PopupMenu.PopupMenuItem('⏹️ Stop Animation');
+        let stopItem = new PopupMenu.PopupMenuItem('Stop Animation');
         stopItem.connect('activate', () => this._removeAnimatedBackground());
         this._indicator.menu.addMenuItem(stopItem);
     }
@@ -151,11 +151,9 @@ class AnimatedWallpaperExtension {
             }
             
             log('Animated background set successfully');
-            Main.notify('Animated Wallpaper', `Now playing: ${mediaPath.split('/').pop()}`);
             
         } catch (e) {
             log(`Set background error: ${e.message}`);
-            Main.notify('Animated Wallpaper', 'Error setting background');
         }
     }
     
@@ -297,11 +295,9 @@ class AnimatedWallpaperExtension {
             this._cleanupTempFiles();
             
             log('Animated background removed successfully');
-            Main.notify('Animated Wallpaper', 'Animation stopped');
             
         } catch (e) {
             log(`Remove background error: ${e.message}`);
-            Main.notify('Animated Wallpaper', 'Error stopping animation');
         }
     }
     
