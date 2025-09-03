@@ -15,7 +15,7 @@
  * @author Animated Wallpaper Extension Contributors
  * @version 1.0.0
  * @license GPL-3.0
- * @url https://github.com/yourusername/animated-wallpaper-extension
+ * @url https://github.com/jerem-ma/animated-wallpaper-extension
  */
 
 const { GObject, St, Clutter, GLib, Gio } = imports.gi;
@@ -68,7 +68,7 @@ class AnimatedWallpaperExtension {
 
     _createMenu() {
         // Create menu items
-        let selectMediaItem = new PopupMenu.PopupMenuItem('Select Video/GIF');
+        let selectMediaItem = new PopupMenu.PopupMenuItem('Select GIF');
         selectMediaItem.connect('activate', () => this._selectMediaFile());
         this._indicator.menu.addMenuItem(selectMediaItem);
         
@@ -83,12 +83,12 @@ class AnimatedWallpaperExtension {
     _selectMediaFile() {
         log('Opening file selector...');
         
-        // Use zenity to select a media file
+        // Use zenity to select a GIF file
         try {
             let proc = Gio.Subprocess.new([
                 'zenity', '--file-selection',
-                '--file-filter=Media Files | *.mp4 *.avi *.mkv *.gif *.webm *.mov',
-                '--title=Select Animated Background'
+                '--file-filter=GIF Files | *.gif',
+                '--title=Select Animated GIF Background'
             ], Gio.SubprocessFlags.STDOUT_PIPE);
             
             proc.communicate_utf8_async(null, null, (proc, res) => {
@@ -108,7 +108,7 @@ class AnimatedWallpaperExtension {
         } catch (e) {
             log(`Zenity not available: ${e.message}`);
             // Fallback: show notification
-            Main.notify('Animated Wallpaper', 'Please install zenity for file selection');
+            Main.notify('Animated Wallpaper', 'Please install zenity for GIF selection');
         }
     }
     
@@ -158,7 +158,7 @@ class AnimatedWallpaperExtension {
     }
     
     _createMediaActor(monitor, mediaPath) {
-        // Create a media display actor
+        // Create a GIF display actor
         let actor = new St.Widget({
             x: monitor.x,
             y: monitor.y,
@@ -167,107 +167,10 @@ class AnimatedWallpaperExtension {
             style_class: 'animated-background'
         });
         
-        // Check file extension to determine how to handle it
-        let fileExtension = mediaPath.toLowerCase().split('.').pop();
-        
-        if (fileExtension === 'gif') {
-            // For GIFs, we need to use Clutter.Image for animation support
-            this._createAnimatedGif(actor, monitor, mediaPath);
-        } else if (['mp4', 'avi', 'mkv', 'webm', 'mov'].includes(fileExtension)) {
-            // For videos, extract first frame and set as background
-            this._createVideoThumbnail(actor, monitor, mediaPath);
-        } else {
-            // Unknown format, try as image
-            actor.set_style(`
-                background-color: #000000;
-                background-image: url('file://${mediaPath}');
-                background-size: cover;
-                background-position: center;
-                background-repeat: no-repeat;
-            `);
-            log(`Created image actor for: ${mediaPath}`);
-        }
+        // Process GIF file
+        this._createAnimatedGif(actor, monitor, mediaPath);
         
         return actor;
-    }
-    
-    _createVideoThumbnail(actor, monitor, mediaPath) {
-        // Clean up any existing temp files first
-        this._cleanupTempFiles();
-        
-        // Extract first frame from video to use as background
-        let tempDir = GLib.build_filenamev([GLib.get_tmp_dir(), 'animated-wallpaper-thumb']);
-        GLib.mkdir_with_parents(tempDir, 0o755);
-        
-        let thumbnailPath = GLib.build_filenamev([tempDir, 'thumb.jpg']);
-        
-        // Use ffmpeg to extract first frame
-        let extractCommand = [
-            'ffmpeg', '-i', mediaPath,
-            '-vframes', '1',
-            '-vf', `scale=${monitor.width}:${monitor.height}:force_original_aspect_ratio=increase,crop=${monitor.width}:${monitor.height}`,
-            '-y', thumbnailPath
-        ];
-        
-        // Set a temporary colored background while processing
-        actor.set_style(`
-            background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
-        `);
-        
-        try {
-            let proc = Gio.Subprocess.new(extractCommand, 
-                Gio.SubprocessFlags.STDOUT_SILENCE | Gio.SubprocessFlags.STDERR_SILENCE);
-            
-            proc.wait_async(null, (proc, res) => {
-                try {
-                    proc.wait_finish(res);
-                    
-                    // Check if thumbnail was created
-                    let thumbFile = Gio.File.new_for_path(thumbnailPath);
-                    if (thumbFile.query_exists(null)) {
-                        // Set the thumbnail as background
-                        actor.set_style(`
-                            background-color: #000000;
-                            background-image: url('file://${thumbnailPath}');
-                            background-size: cover;
-                            background-position: center;
-                            background-repeat: no-repeat;
-                        `);
-                        log(`Video thumbnail created: ${thumbnailPath}`);
-                        
-                        // Now start frame extraction for animation
-                        this._createVideoAnimation(actor, monitor, mediaPath);
-                    } else {
-                        log('Thumbnail creation failed, using fallback');
-                        this._setVideoFallback(actor, mediaPath);
-                    }
-                } catch (e) {
-                    log(`Thumbnail extraction failed: ${e.message}`);
-                    this._setVideoFallback(actor, mediaPath);
-                }
-            });
-            
-        } catch (e) {
-            log(`FFmpeg not available for thumbnail: ${e.message}`);
-            this._setVideoFallback(actor, mediaPath);
-        }
-    }
-    
-    _setVideoFallback(actor, mediaPath) {
-        // Fallback for when ffmpeg is not available
-        actor.set_style(`
-            background: linear-gradient(45deg, #1a1a1a, #3a3a3a);
-        `);
-        
-        // Create a text overlay showing the video name
-        let label = new St.Label({
-            text: `Video: ${mediaPath.split('/').pop()}`,
-            style_class: 'video-label',
-            style: 'color: white; font-size: 24px; text-align: center;'
-        });
-        
-        actor.add_child(label);
-        log(`Video fallback set for: ${mediaPath}`);
     }
     
     _removeAnimatedBackground() {
@@ -322,11 +225,9 @@ class AnimatedWallpaperExtension {
     }
     
     _cleanupTempFiles() {
-        // Clean up all temporary animation directories
+        // Clean up GIF animation directory
         let tempDirs = [
-            'animated-wallpaper-frames',
-            'animated-wallpaper-gif', 
-            'animated-wallpaper-thumb'
+            'animated-wallpaper-gif'
         ];
         
         tempDirs.forEach(dirName => {

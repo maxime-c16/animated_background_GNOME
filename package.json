@@ -15,12 +15,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/animated-wallpaper-extension.git"
+    "url": "https://github.com/jerem-ma/animated-wallpaper-extension.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/animated-wallpaper-extension/issues"
+    "url": "https://github.com/jerem-ma/animated-wallpaper-extension/issues"
   },
-  "homepage": "https://github.com/yourusername/animated-wallpaper-extension#readme",
+  "homepage": "https://github.com/jerem-ma/animated-wallpaper-extension#readme",
   "author": {
     "name": "Your Name",
     "email": "your.email@example.com"

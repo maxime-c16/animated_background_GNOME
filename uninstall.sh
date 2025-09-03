@@ -31,9 +31,7 @@ rm -rf "$EXTENSION_DIR"
 # Clean up any temporary files
 echo "Cleaning up temporary files..."
 TEMP_DIRS=(
-    "/tmp/animated-wallpaper-frames"
     "/tmp/animated-wallpaper-gif"
-    "/tmp/animated-wallpaper-thumb"
 )
 
 for temp_dir in "${TEMP_DIRS[@]}"; do

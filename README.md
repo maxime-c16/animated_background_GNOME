@@ -1,6 +1,6 @@
-# Animated Wallpaper Extension for GNOME Shell
+# Animated GIF Wallpaper Extension for GNOME Shell
 
-A native GNOME Shell extension that brings animated wallpapers to your desktop, supporting both GIFs and videos with seamless integration into the Activities overview.
+A native GNOME Shell extension that brings animated GIF wallpapers to your desktop with seamless integration into the Activities overview.
 
 ![Extension Demo](https://img.shields.io/badge/GNOME-Shell-blue?logo=gnome)
 ![Version](https://img.shields.io/badge/version-1.0.0-green)
@@ -9,11 +9,11 @@ A native GNOME Shell extension that brings animated wallpapers to your desktop, 
 ## Features
 
 - **Native Background Integration** - True background replacement, not overlays
-- **Multi-format Support** - GIF and video files (MP4, AVI, MKV, WebM, MOV)
+- **GIF Animation Support** - Smooth animated GIF backgrounds
 - **Multi-monitor Support** - Works across all connected displays
 - **Activities Overview Integration** - Animations visible in Activities panel
 - **Smart Cleanup** - Automatic temporary file management
-- **Easy File Selection** - Intuitive file picker interface
+- **Easy File Selection** - Intuitive GIF file picker interface
 
 ## Installation
 
@@ -21,7 +21,7 @@ A native GNOME Shell extension that brings animated wallpapers to your desktop, 
 
 1. **Download the extension:**
    ```bash
-   git clone https://github.com/yourusername/animated-wallpaper-extension.git
+   git clone https://github.com/jerem-ma/animated-wallpaper-extension.git
    cd animated-wallpaper-extension
    ```
 
@@ -51,8 +51,8 @@ gnome-extensions enable animated-wallpaper@pimpmylock.sh
 ## Requirements
 
 - **GNOME Shell** 42+ (tested on 42.9)
-- **zenity** - For file selection dialog
-- **ffmpeg** - For video/GIF frame extraction (optional but recommended)
+- **zenity** - For GIF file selection dialog
+- **ffmpeg** - For GIF frame extraction (optional but recommended)
 
 ### Install Dependencies
 
@@ -75,14 +75,12 @@ sudo pacman -S zenity ffmpeg
 ## Usage
 
 1. **Start the extension** - Look for the video icon in your top panel
-2. **Add your media** - Click "Select Video/GIF" to choose your file
+2. **Add your GIF** - Click "Select GIF" to choose your animated GIF file
 3. **Stop animation** - Click "Stop Animation" when done
 
 ### Supported File Formats
 
-- **Videos:** MP4, AVI, MKV, WebM, MOV
-- **Animations:** GIF
-- **Images:** PNG, JPG (static background)
+- **Animations:** GIF files only
 
 ## How It Works
 
@@ -90,7 +88,7 @@ The extension integrates directly with GNOME's native background system:
 
 1. **Background Replacement** - Uses `Main.layoutManager._backgroundGroup` for desktop
 2. **Activities Integration** - Uses `Main.overview._overview._controls._backgroundGroup` for Activities panel
-3. **Frame Extraction** - Uses FFmpeg to extract video/GIF frames for smooth animation
+3. **Frame Extraction** - Uses FFmpeg to extract GIF frames for smooth animation
 4. **Multi-monitor** - Creates background actors for each connected display
 5. **Resource Management** - Automatically cleans up temporary files and timers
 
@@ -113,7 +111,7 @@ animated-wallpaper-extension/
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/animated-wallpaper-extension.git
+git clone https://github.com/jerem-ma/animated-wallpaper-extension.git
 cd animated-wallpaper-extension
 
 # Install the extension
@@ -143,7 +141,7 @@ sudo dnf install zenity  # Fedora
 sudo pacman -S zenity    # Arch Linux
 ```
 
-### Video/GIF Not Animating
+### GIF Not Animating
 ```bash
 # Install ffmpeg if missing
 sudo apt install ffmpeg  # Ubuntu/Debian
@@ -165,8 +163,8 @@ This project is licensed under the GPL-3.0 License - see the [LICENSE](LICENSE) 
 
 ## Support
 
-- **Issues:** [GitHub Issues](https://github.com/yourusername/animated-wallpaper-extension/issues)
-- **Discussions:** [GitHub Discussions](https://github.com/yourusername/animated-wallpaper-extension/discussions)
+- **Issues:** [GitHub Issues](https://github.com/jerem-ma/animated-wallpaper-extension/issues)
+- **Discussions:** [GitHub Discussions](https://github.com/jerem-ma/animated-wallpaper-extension/discussions)
 - **Documentation:** This README and inline code comments
 
 ---

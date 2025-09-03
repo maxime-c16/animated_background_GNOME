@@ -1,14 +1,14 @@
 {
   "uuid": "animated-wallpaper@pimpmylock.sh",
-  "name": "Animated Wallpaper",
-  "description": "Native GNOME extension for animated wallpapers. Supports GIFs and videos with seamless Activities integration and multi-monitor support.",
+  "name": "Animated GIF Wallpaper",
+  "description": "Native GNOME extension for animated GIF wallpapers with seamless Activities integration and multi-monitor support.",
   "shell-version": [
     "42",
     "43",
     "44",
     "45"
   ],
-  "url": "https://github.com/yourusername/animated-wallpaper-extension",
+  "url": "https://github.com/jerem-ma/animated-wallpaper-extension",
   "version": 1,
   "settings-schema": "org.gnome.shell.extensions.animated-wallpaper",
   "gettext-domain": "animated-wallpaper"
