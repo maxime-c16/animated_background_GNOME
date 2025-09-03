@@ -1,0 +1,55 @@
+#!/bin/bash
+
+# Quick test script for Native Animated Wallpaper Extension
+echo "🎬 Testing Native Animated Wallpaper Extension..."
+
+# Check if extension is enabled
+if gnome-extensions list --enabled | grep -q "animated-wallpaper@pimpmylock.sh"; then
+    echo "✅ Extension is enabled"
+else
+    echo "❌ Extension is not enabled"
+    echo "Run: gnome-extensions enable animated-wallpaper@pimpmylock.sh"
+    exit 1
+fi
+
+echo ""
+echo "🚀 NEW NATIVE IMPLEMENTATION:"
+echo "✨ This extension now works as a TRUE GNOME native background!"
+echo "✨ No external video players or overlay windows!"
+echo "✨ Integrates directly with GNOME's background system!"
+echo ""
+echo "🎬 To test the native wallpaper:"
+echo "1. Look for the video icon (📹) in your top panel"
+echo "2. Click it and select 'Test with Sample' for an immediate demo"
+echo "3. You'll see a color-changing animated background"
+echo "4. Or select 'Select Animated Media...' for your own files"
+echo ""
+echo "🎯 Features:"
+echo "- Native GNOME integration (no external processes)"
+echo "- True background replacement (not overlay)"
+echo "- Multi-monitor support"
+echo "- Hardware accelerated when possible"
+echo "- Frame extraction from videos"
+echo "- GIF support using GNOME's image system"
+echo ""
+echo "🔧 Testing commands:"
+echo ""
+echo "# Test the color animation demo:"
+echo "# Just click 'Test with Sample Animation' in the menu"
+echo ""
+echo "# Set a real media file (new simple method):"
+echo "echo '/path/to/your/video.mp4' > ~/animated-wallpaper-path.txt"
+echo "# Then click 'Set Media Path Manually' in the menu"
+echo ""
+echo "# Check current status:"
+echo "gnome-extensions list --enabled | grep animated"
+echo ""
+echo "📁 Required tools (much lighter now!):"
+command -v ffmpeg >/dev/null && echo "✅ ffmpeg (for video frame extraction)" || echo "❌ ffmpeg missing (videos won't work but test demo will)"
+command -v zenity >/dev/null && echo "✅ zenity (for file dialogs)" || echo "❌ zenity missing (manual file setting required)"
+echo ""
+echo "� This is now a REAL animated wallpaper extension!"
+echo "   - No mpv windows"
+echo "   - No overlay tricks"  
+echo "   - Pure GNOME background integration"
+echo "   - Works exactly like a native GNOME feature"

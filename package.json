@@ -1,0 +1,48 @@
+{
+  "name": "animated-wallpaper-extension",
+  "version": "1.0.0",
+  "description": "A native GNOME Shell extension for animated wallpapers supporting GIFs and videos",
+  "keywords": [
+    "gnome",
+    "gnome-shell",
+    "extension",
+    "wallpaper",
+    "animated",
+    "gif",
+    "video",
+    "background",
+    "desktop"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/animated-wallpaper-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/animated-wallpaper-extension/issues"
+  },
+  "homepage": "https://github.com/yourusername/animated-wallpaper-extension#readme",
+  "author": {
+    "name": "Your Name",
+    "email": "your.email@example.com"
+  },
+  "license": "GPL-3.0",
+  "engines": {
+    "gnome-shell": ">=42.0"
+  },
+  "dependencies": {
+    "zenity": "Required for file selection",
+    "ffmpeg": "Optional for video/GIF processing"
+  },
+  "scripts": {
+    "install": "./install.sh",
+    "uninstall": "./uninstall.sh"
+  },
+  "files": [
+    "animated-wallpaper@pimpmylock.sh/",
+    "install.sh",
+    "uninstall.sh",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ]
+}
