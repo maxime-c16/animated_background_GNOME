@@ -21,7 +21,7 @@ A native GNOME Shell extension that brings animated GIF wallpapers to your deskt
 
 1. **Download the extension:**
    ```bash
-   git clone https://github.com/jerem-ma/animated-wallpaper-extension.git
+   git clone https://github.com/maxime-c16/animated-wallpaper-extension.git
    cd animated-wallpaper-extension
    ```
 
